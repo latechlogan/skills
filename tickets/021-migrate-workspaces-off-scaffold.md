@@ -53,3 +53,36 @@ Per workspace: CLAUDE.md; delete ROADMAP.md, DECISIONS.md, `.claude/skills/wrap`
 - A DECISIONS.md line that was dropped and mattered. The fresh-session check compares overview-level answers, not all 216 lines. The file stays in git history, and the commit message says where.
 - A hook or script outside the workspace that read the old files and fails quietly.
 - Whether sessions really commit with a useful message once `/wrap` is gone; that only shows over the following weeks.
+
+## Outcome (2026-11-30)
+All fourteen workspaces are migrated, one commit each, nothing pushed. Still `in-progress`: one check was not run and three decisions are Logan's (below).
+
+| Workspace | Branch | Commit | Decision lines kept / log lines |
+|---|---|---|---|
+| skills | main | e42f9dc | 7 / 47 |
+| factory-v2 | main | 4014989 | 18 / 66 |
+| purser | main | b7efb19 | 30 / 180 |
+| knock | factory-contract | df37020 | 18 / 70 |
+| rcrm-api-database | 002-synthetic-billables-stand-in-api | c6fceb1 | 17 / 70 |
+| ats-sync | main | 437c123 | 19 / 45 |
+| rm-weekly | main | d8a7a6e | 15 / 161 |
+| ff-weekly | wrap-2026-11-25 | e1bffcd | 22 / 210 |
+| Social | main | ec33be6 | 9 / 30 |
+| Webflow (parent) | main | b2843f7 | 8 / 61 |
+| Webflow/RCRM | main | ee27e44 | 2 / 13 |
+| Webflow/Trinity | main | 3b53405 | 6 / 20 |
+| Webflow/DJCon | main | 88bdc26 | 3 / 39 |
+| Webflow/OuachitaTerminals | main | 7fab961 | 1 / 11 |
+| Websites | 020-done | b4abf8a | 15 / 166 |
+
+Verified in every workspace: tree clean, the deleted files and the two skills gone, no instruction in CLAUDE.md pointing at them, a fresh reader's answer matching the old files at overview level. Checks green where one exists: factory-v2 (170 tests), purser (`npm run gate`), rcrm-api-database, ats-sync, rm-weekly, ff-weekly, Websites. Purser's `job.py status` runs. REVIEW.md kept only in purser.
+
+**Not run:** purser's upgrade from factory-v2, to compare contract warnings. An upgrade commits into purser, so it was left for Logan.
+
+**What the migration cost, found by doing it:**
+- In workspaces without tickets, ROADMAP.md was the work queue. Social, ff-weekly and rm-weekly lost their open-work lists to git history, and several ticket repos lost "next slice" notes (purser's Queue requirements, one of them a security check; Websites' next site; factory-v2's dashboard). Each agent's commit names the SHA that still holds them.
+- `/vet` was the only driver of review in hand-built work. Purser's reviewer agents and incremental mutation run have no caller now; knock, rcrm-api-database, rm-weekly, ff-weekly and Websites kept "run the check, then dispatch the reviewer" as a CLAUDE.md line; ats-sync, Social and the Webflow tree have no review step.
+- CLAUDE.md is 42 to 104 lines per workspace. The decisions kept ran well above the pilot's one in seven wherever the log held real design choices.
+- Code comments and old tickets still cite DECISIONS.md by date in most repos.
+
+**Follow-ups, not done:** a factory-v2 ticket for five stale lines in `docs/design.md` (98, 142, 176, 191, 195) and its `tickets/README.md` line on who owns the status list; the same README line in purser and Websites; stale ticket statuses in ats-sync (001, 007), rcrm-api-database (003–005), Trinity (004, 014) and DJCon (009, 010 carry a status word outside the six).

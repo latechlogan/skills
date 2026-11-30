@@ -1,6 +1,6 @@
 # {{PROJECT_NAME}} — Architecture
 
-<!-- Written by project-kickoff, Phase 4. Read before adding a module, changing a boundary, or when the user asks how data moves. Keep the module map and sequence diagrams true; /wrap checks them when a slice lands. -->
+<!-- Written by project-kickoff. Read before adding a module or changing a boundary. Keep the module map and sequence diagrams true; /wrap checks them when a slice lands. -->
 
 ## Module map
 
@@ -21,7 +21,7 @@ flowchart LR
 
 ## Sequences
 
-<!-- One per primary use case. These are how the user understands flow; keep them at the level of modules, not functions. -->
+<!-- One per primary use case. Keep them at the level of modules, not functions. -->
 
 ### When {{USER_DOES_X}}
 

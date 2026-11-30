@@ -1,15 +1,15 @@
 # Quality gates
 
-What "clean code" means when a machine can check it, by ecosystem — plus the test-integrity rows, the supply-chain rows, the rows a UI switches on, and what is deferred. Read in Phase 2 (pick the tools with the stack) and Phase 5 (put them in the check command with thresholds). The judgment half — names that say the right thing, functions that do one thing, comments that say why — lives in `assets/trust.md` `## Code quality` and goes to the reviewer. Nothing here duplicates it.
+What "clean code" means when a machine can check it, by ecosystem — plus the test-integrity rows, the supply-chain rows, the rows a UI switches on, and what is deferred. Read for the Stack facet (pick the tools with the stack) and the Trust layer (put them in the check command with thresholds). The judgment half — names that say the right thing, functions that do one thing, comments that say why — lives in `assets/trust.md` `## Code quality` and goes to the reviewer. Nothing here duplicates it.
 
 Why this file exists: agents write more code than the job needs, reuse less of what already exists, and almost never tidy on their own. In one 2026 study of 1.38M agent commits, readability-motivated commits were 0.3% of the total, and even those raised complexity in 43% of cases. PR-level studies find more clones and more dead code than in human PRs. A paragraph asking for clean code is the weakest lever available; a gate that fails is the strongest.
 
 Rules for using it:
 
 - Every row the ecosystem can check goes in the check command, which CI runs on every pull request. If it isn't in the check command or a CI job on the pull request, it isn't enforced. The one exception is a check that fails for reasons outside the change, the dependency audit: it runs on a schedule (`## Supply chain`).
-- **Thresholds are tripwires, not targets.** Start at the tool's default or the number here, log it as a decision, and move it after the first slices land. A threshold set too tight on day one teaches everyone to ignore it — the same rule Phase 5 applies to mutation score.
+- **Thresholds are tripwires, not targets.** Start at the tool's default or the number here, log it as a decision, and move it after the first slices land. A threshold set too tight on day one teaches everyone to ignore it — the same rule the Trust layer applies to mutation score.
 - One tool per property. When two see the same thing (tsc's `noUnusedLocals` and eslint's `no-unused-vars`) pick one; the typescript-eslint maintainers recommend the lint rule because it can ignore `_`-prefixed names and catch unused catch bindings.
-- Layering rules are written from Phase 4's placement table: one forbidden rule per arrow the table forbids.
+- Layering rules are written from Architecture's placement table: one forbidden rule per arrow the table forbids.
 - Baselines are for brownfield. A greenfield project starts at zero clones and zero unused exports and stays there.
 - A row with no tool in this ecosystem is written down in `docs/trust.md`, because the reviewer carries it.
 
@@ -61,13 +61,13 @@ Agents add packages where a person would write ten lines, and sometimes name pac
 
 | Property | Tool | Rule or flag | Fires when | Notes |
 |---|---|---|---|---|
-| Known advisories, on a schedule | `pnpm audit` / `npm audit` / `pip-audit` | `--audit-level=high` in a weekly scheduled workflow, also runnable by hand | An advisory lands on a dependency, transitive included | Not in the check command (Phase 5's Supply chain says why). A failed run reaches the user as the CI provider's email; the cost is up to a week's delay. `high` keeps low and moderate findings out |
+| Known advisories, on a schedule | `pnpm audit` / `npm audit` / `pip-audit` | `--audit-level=high` in a weekly scheduled workflow, also runnable by hand | An advisory lands on a dependency, transitive included | Not in the check command (the Trust layer's Supply chain item says why). A failed run reaches the user as the CI provider's email; the cost is up to a week's delay. `high` keeps low and moderate findings out |
 | Known advisories, between sessions | Dependabot security updates | Repo Settings → Code security, one toggle | Same advisory, caught when nobody is working | Opens one PR per advisory and nothing else. The agent cannot switch it on; the hand-off names it as the user's |
 | A new dependency is what it claims | the reviewer | `npm view <name> time.created`, weekly downloads, exact name | A dependency is added, which is already ask-first | Published in the last few weeks with few users is a must-fix; no stated reason is a should-fix |
 
 ## When a UI is built
 
-Switched on by Phase 4's "built in v1" decision, regardless of who uses it: the mechanical half costs a config file and a few seconds. Phase 1's "who" switches on the judgment half.
+Switched on by Architecture's "built in v1" decision, regardless of who uses it: the mechanical half costs a config file and a few seconds. The brief's "who" switches on the judgment half.
 
 | Property | Tool | Rule or flag | Runs in | Notes |
 |---|---|---|---|---|

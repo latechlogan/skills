@@ -1,6 +1,6 @@
 # {{PROJECT_NAME}} — Data and state
 
-<!-- Written by project-kickoff, Phase 3. Read when touching persistence, schema, fixtures, or anything that stores state. -->
+<!-- Written by project-kickoff. Read when touching persistence, schema, fixtures, or anything that stores state. -->
 
 ## Entities
 

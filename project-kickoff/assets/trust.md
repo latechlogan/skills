@@ -1,10 +1,10 @@
 # {{PROJECT_NAME}} — Trust layer
 
-<!-- Written by project-kickoff, Phase 5. Read when writing a unit of work, writing tests, adding a check, or deciding whether green means done. When the unit of work is a ticket, /ticket reads the escalation list and dispatches the spec-reviewer; /vet reads this and dispatches the reviewer. -->
+<!-- Written by project-kickoff. Read when writing a unit of work, writing tests, adding a check, or deciding whether green means done. When the unit of work is a ticket, /ticket reads the escalation list and dispatches the spec-reviewer; /vet reads this and dispatches the reviewer. -->
 
 ## What green means here
 
-Passing checks mean the code does what the acceptance criteria say and nothing mechanical is broken. They do not mean the right thing was built. The user reviews at milestones — against the sequence diagrams in `docs/architecture.md`, the acceptance criteria on each unit of work, and the slice boundaries — not line by line.
+Passing checks mean the code does what the acceptance criteria say and nothing mechanical is broken. They do not mean the right thing was built: the acceptance criteria on each {{UNIT_OF_WORK}}, approved before it is built, are where that is decided.
 
 ## Acceptance criteria
 
@@ -96,7 +96,7 @@ The agent never reads or edits these, in any session:
 - {{PATH — e.g. `secrets/`}}
 - {{PATH — e.g. production migrations, a directory of real data}}
 
-CLAUDE.md's Permissions say "ask first"; this is the enforced form, and it keeps a secret out of the session transcript as well as the repo. Two things enforce it, both in [`.claude/settings.json`](../.claude/settings.json) (user approves — hooks run shell commands); that file is their one home, so it isn't copied here:
+This is enforced, not asked for, and it keeps a secret out of the session transcript as well as the repo. Two things enforce it, both in [`.claude/settings.json`](../.claude/settings.json) (user approves — hooks run shell commands); that file is their one home, so it isn't copied here:
 
 - `permissions.deny` entries keep the Read and Edit tools off these paths.
 - A PreToolUse guard on Bash, `{{GUARD_SCRIPT — e.g. .claude/hooks/bash-guard.sh}}`, because a deny rule on Read does not stop `cat` on the same file. It blocks every mention of a protected path by default, with a short named list of exceptions ({{EXCEPTIONS}}). It is best-effort: it catches accidents in command text, and a command can reach a file without naming it.
@@ -111,14 +111,13 @@ CLAUDE.md's Permissions say "ask first"; this is the enforced form, and it keeps
 
 The spec-reviewer must escalate to the user, rather than approve, if a {{UNIT_OF_WORK}} does any of these:
 
-- {{TRIGGER — e.g. changes a port, a module's interface, the module map, or the placement table in `docs/architecture.md`}}
-- {{TRIGGER — e.g. changes the schema}}
-- {{TRIGGER — e.g. adds a dependency not in the stack table in `docs/brief.md`}}
-- {{TRIGGER — e.g. contradicts or changes a logged decision or a core rule}}
-- {{TRIGGER — e.g. goes beyond the brief's Done looks like, or touches Explicitly out of scope, a must-never item, or a protected path}}
+- {{TRIGGER — something that can't be taken back, e.g. a migration that drops or rewrites stored data}}
+- {{TRIGGER — something that reaches outside the repo, e.g. sends a message, publishes, spends money, calls a write endpoint on a real account}}
+- Touches a must-never item in `docs/brief.md` or a protected path
+- Goes beyond the brief's Done looks like, or into Explicitly out of scope
 - Still isn't approved after two rounds
 
-The list is mechanical so the reviewer never weighs whether a change "really matters".
+The list is mechanical so the reviewer never weighs whether a change "really matters", and short because every trigger is a {{UNIT_OF_WORK}} that waits for the user. A new dependency, a changed interface, or a reversed decision is not on it: the {{UNIT_OF_WORK}} says so in its Scope, the reviewer checks it, and git undoes it.
 
 ## The reviewers
 

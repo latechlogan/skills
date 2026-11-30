@@ -1,6 +1,6 @@
 # Stack familiarity
 
-The user's stated familiarity by tool, as of September 2026. This is an input to Phase 2, not a default: propose the right tool for the project, then weigh this openly. The question it answers is *can the user read the code the agent writes* — because reading is how review happens when agents do the writing.
+The user's stated familiarity by tool, as of September 2026. This is an input to the Stack facet, not a default: propose the right tool for the project, then weigh this openly. The question it answers is *can the user read the code the agent writes* — because reading is how review happens when agents do the writing.
 
 Two levels matter. **Writes** means the user could have written it themselves and will catch mistakes in it. **Reads** means they can follow it fluently without having written much of it; review at the architecture level still works. Anything below "reads" is a real cost: the user can't verify the code, only the tests.
 
@@ -50,7 +50,7 @@ Maintained by hand by the user. The skill never edits this file.
 | Cloudflare | Fine |
 | Vercel | Not a favorite — propose only when it's clearly the right fit, and say why |
 
-## How to use this in Phase 2
+## How to use this in the Stack facet
 
 - Propose within Writes and Reads by default. That is not a concession; it's what keeps architecture-level review possible.
 - When a tool outside those rows is clearly better for the problem, propose it anyway, name the trade ("you won't be able to verify this layer by reading it; the trust layer carries more weight here"), and let the user choose.

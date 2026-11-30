@@ -60,7 +60,7 @@ Then ask what remains open, in one batch, conversationally:
 - **Who is it for?** A customer, an internal stakeholder, just the user? (Intro line; REVIEW.md's language section.)
 - **What does done look like right now?** The current goal and what's out of scope. (ROADMAP.md.)
 - **Does anyone else own this?** A client, a boss. If yes: who approves what, what never ships without sign-off. (Stakeholders section.)
-- **What's the unit of work?** Is the work a series of discrete deliverables with a checkable finish line (→ tickets), or exploratory/continuous (→ ask what a finished piece looks like and name that)? Code is not the deciding factor.
+- **What's the unit of work?** If a kickoff's `docs/brief.md` has a `## Unit of work` section, that is the answer; don't re-decide it. Otherwise: is the work a series of discrete deliverables with a checkable finish line (→ tickets), or exploratory/continuous (→ ask what a finished piece looks like and name that)? Code is not the deciding factor.
 - **What inputs flow in?** Only matters for Step 5.
 - **Brownfield:** commands that build/test/lint/format it; conventions the code follows that aren't written down.
 

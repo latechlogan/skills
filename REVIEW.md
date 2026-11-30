@@ -9,8 +9,8 @@ Judgment checks only — there is nothing mechanical to verify in this repo, so 
 - Does any skill now load a file from another skill's folder? Each folder has to stand alone.
 
 ## The kickoff → scaffold hand-off
-project-kickoff Phase 7 feeds workspace-scaffold's Step 2, and the two drift apart silently.
-- If either side changed, does the Phase 7 mapping table still match what the scaffold asks for and the core files it writes?
+project-kickoff's hand-off section feeds workspace-scaffold's Step 2, and the two drift apart silently.
+- If either side changed, does the hand-off mapping table still match what the scaffold asks for and the core files it writes?
 - Does a decision line written by the kickoff still match the scaffold's DECISIONS.md grammar (`- YYYY-MM-DD — [decision|learning] entry`)?
 
 The sections below apply to workspace-scaffold changes only.

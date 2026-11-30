@@ -4,7 +4,7 @@ Logan's Claude Code skills, one folder per skill.
 
 | Skill | What it does |
 | --- | --- |
-| `project-kickoff/` | Plans a new project before any code exists: brief, stack, data model, architecture, trust layer, delivery. It runs as a gated, resumable conversation, leaves the plan in the project's `docs/`, then hands off to workspace-scaffold. |
+| `project-kickoff/` | Plans a new project before any code exists: an interview that writes the brief, then one plan covering stack, data model, architecture, trust layer, delivery and unit of work, each with a pick and alternatives to confirm. It is resumable, leaves the plan in the project's `docs/`, then hands off to workspace-scaffold. |
 | `workspace-scaffold/` | Gives a repo the files a Claude Code session needs so it never starts green (`CLAUDE.md`, `ROADMAP.md`, `REVIEW.md`, `DECISIONS.md`, `/vet`, `/wrap`) in one shape every repo shares. See `workspace-scaffold/SKILL.md` for the spec. |
 
 This repo is itself a scaffolded workspace. Changes to any skill go through its own `/ticket` → `/vet` → `/wrap`.
@@ -32,9 +32,9 @@ CLAUDE.md, ROADMAP.md, REVIEW.md, DECISIONS.md   # this repo's own core
 tickets/                                          # one ticket sequence for all skills
 .claude/skills/{ticket,vet,wrap}/                 # this repo's own skills
 project-kickoff/
-├── SKILL.md                    # principles, phases, hand-off to the scaffold
-├── references/                 # stack familiarity, code quality gates; consulted mid-phase
-└── assets/                     # templates the phases write into a project's docs/ and .claude/agents/
+├── SKILL.md                    # principles, the two stages, the facets, hand-off to the scaffold
+├── references/                 # stack familiarity, code quality gates; consulted while planning
+└── assets/                     # templates for a project's docs/ and .claude/agents/, and the plan-review lenses
 workspace-scaffold/
 ├── SKILL.md                    # the spec, greenfield path, existing-workspace path
 └── assets/

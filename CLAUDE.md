@@ -14,7 +14,7 @@ No build, test, or lint — this repo is markdown and JSON.
 ## Where things live
 - `<skill-name>/` — one skill, exactly what gets installed: `SKILL.md` plus whatever it loads (`assets/`, `references/`). Nothing else goes in a skill folder.
 - `workspace-scaffold/` — the shared repo shape. `SKILL.md`'s "core" section is the data contract every scaffolded repo keeps; `assets/templates/` has one template per core file, `assets/skills/` has /ticket, /vet, /wrap as installed into projects.
-- `project-kickoff/` — plans a new project, then hands off to workspace-scaffold (Phase 7 of its `SKILL.md`).
+- `project-kickoff/` — plans a new project, then hands off to workspace-scaffold ("Hand off to workspace-scaffold" in its `SKILL.md`).
 - `tickets/` — this repo's unit of work, one numbered sequence for all skills.
 - `.claude/skills/` — this repo's own /ticket, /vet, /wrap.
 - README.md — the symlink setup and how to add a skill.

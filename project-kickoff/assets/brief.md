@@ -1,6 +1,6 @@
 # {{PROJECT_NAME}} — Brief
 
-<!-- Written by project-kickoff. Sections marked (Phase N) are filled in that phase; delete any section that doesn't apply rather than leaving it empty. -->
+<!-- Written by project-kickoff. Stage 1 (the interview) fills everything down to Open facts. Stage 2 (the plan) fills Stack, Delivery, Unit of work and Decisions. Delete any section that doesn't apply rather than leaving it empty. -->
 
 ## What
 
@@ -9,6 +9,8 @@
 ## Who
 
 {{WHO_USES_IT_AND_HOW}}
+
+**Use and upkeep:** {{HOW_OFTEN_ON_WHAT_DEVICE}}; maintained by {{WHO_WITH_HOW_MUCH_TIME}}.
 
 ## Done looks like
 
@@ -32,10 +34,17 @@
 | Secrets | {{WHAT_THEY_ARE_AND_WHETHER_CI_HAS_THEM}} | |
 | External APIs | {{NAME_AND_QUOTA}} | |
 | Deadline | {{DATE_OR_NONE}} | |
+| Agent pipeline | {{WILL_THE_FACTORY_BUILD_TICKETS_HERE — yes, no, or later}} | |
+
+<!-- Design response is stage 2's column: what the plan does about each constraint. -->
 
 **Must never happen:**
 
-- {{NEVER_THIS}}
+<!-- Stage 1 writes the rules. Stage 2 (Trust layer) fills the other two columns. This table is the one home for these rules; a row held fully by a mechanism gets no line in CLAUDE.md. -->
+
+| Rule | Held by | Doesn't stop |
+|---|---|---|
+| {{NEVER_THIS}} | {{THE_MECHANISM_AND_WHERE_IT_IS_CONFIGURED — a deny rule, branch rules, a lint rule, a guard — or "nothing"}} | {{THE_WAY_AROUND_IT_THAT_IS_LEFT_OPEN — or blank}} |
 
 ## Stakeholders
 
@@ -43,7 +52,19 @@
 
 {{WHO_APPROVES_WHAT}}
 
-## Stack (Phase 2)
+## Stated preferences
+
+<!-- Tools or approaches the user brought up themselves, with their reason. Stage 2 weighs each openly. Delete if none. -->
+
+- {{WHAT_THEY_WANT}} — {{THEIR_REASON}}
+
+## Open facts
+
+<!-- What the interview couldn't settle, and who or what can. Delete if none. -->
+
+- {{QUESTION}} — {{WHO_CAN_ANSWER}}
+
+## Stack
 
 | Layer | Choice | Decided by |
 |---|---|---|
@@ -55,11 +76,9 @@
 | Quality gates | {{DEAD_CODE_COMPLEXITY_DUPLICATION_LAYERING_TOOLS}} | |
 | Hosting | {{CHOICE_OR_NONE}} | |
 
-**Alternative considered:** {{ALTERNATIVE_AND_WHY_NOT}}
-
 **Dependency policy:** lockfile committed; versions pinned; adding a dependency beyond {{THE_BAR}} is a logged decision, not a default.
 
-## Delivery (Phase 6)
+## Delivery
 
 - **Deploy path:** {{PUSH_TO_MAIN_OR_TAG_OR_MANUAL}}
 - **Rollback:** {{HOW}}
@@ -79,18 +98,19 @@
 - **Failure modes:** {{EXTERNAL_DEP}} — {{RETRY_TIMEOUT_IDEMPOTENCY}}
 - **Between sessions:** Dependabot security updates {{ON_OR_WHY_NOT}} (user switches it on in repo settings); Renovate deferred
 
+## Unit of work
+
+{{TICKETS — or the unit this project uses instead, and the specific reason}}
+
 ## Decisions
 
-<!-- One per line, scaffold grammar. Lifted verbatim into DECISIONS.md at hand-off, then this section is deleted. -->
+<!-- One per facet, scaffold grammar: what was picked, over what, why, and what would make the alternative the better choice later. Lifted verbatim into DECISIONS.md at hand-off, then this section is deleted. -->
 
 - {{YYYY-MM-DD}} — [decision] {{ENTRY}}
 
 ## Kickoff status
 
-- [ ] 1 Brief
-- [ ] 2 Stack
-- [ ] 3 Data and state
-- [ ] 4 Architecture and interfaces
-- [ ] 5 Trust layer
-- [ ] 6 Delivery
-- [ ] 7 Scaffolded
+- [ ] 1 Brief written (the interview is done)
+- [ ] 2 Plan drafted and reviewed (`docs/plan.md` exists)
+- [ ] 2 Plan confirmed (docs final, `docs/plan.md` deleted)
+- [ ] Scaffolded

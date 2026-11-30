@@ -4,8 +4,8 @@ Judgment checks only — {{"lint, types, tests, and build are verified by the ch
 
 ## Scope and intent
 - Does the change match its {{UNIT_OF_WORK — ticket / research question / …}} and ROADMAP.md's current cycle? If ROADMAP.md's date is stale, flag that before reviewing against it.
-- Any files changed outside the stated scope? Surprising changes are where risk lives — name them explicitly.
-- Did we add complexity the work didn't require? Anything from the out-of-scope list creeping in?
+- Any files changed outside the stated scope? Name them and judge each on what it does. A small fix next to the work is fine when it's its own change and the summary says so.
+- Did we add complexity the work didn't require? Did anything from ROADMAP.md's out-of-scope list get built without the user asking for it?
 - Anything CLAUDE.md's Permissions marks ask-first or human-owned — was it actually approved?
 
 {{#PROJECT_SPECIFIC_SECTIONS — the checks that only make sense for this project: the main flow to exercise, the data that must not be lost, the copy that must use the audience's words. These are usually the most valuable part of the file.}}

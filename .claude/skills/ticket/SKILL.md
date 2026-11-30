@@ -40,6 +40,6 @@ source: request
 Rules:
 
 - One ticket = one change. A template change and a SKILL.md change that aren't the same idea are two tickets.
-- If the job matches nothing in ROADMAP.md's current focus, say so before proceeding.
+- If the job matches nothing in ROADMAP.md's current focus, say so in the ticket's `## Context` and carry on.
 - **Name files so a path can't resolve twice.** Two different readers resolve a ticket's paths: the session executing it, from the workspace root, and whoever opens the file, from `tickets/`. Those differ by one level, so a bare `../DECISIONS.md` is wrong for one of them — and where workspaces nest, both levels hold a real file, so the wrong one loads with no error. Write paths from the workspace root, and when a parent and child share a filename, name both in full (`Webflow/DECISIONS.md`, `DJCon/DECISIONS.md`).
-- Write `## Plan` at creation — the writer has the context. Wait for approval before editing.
+- Write `## Plan` at creation — the writer has the context. Wait for approval of the plan before editing; after it, carry the ticket to done.

@@ -1,5 +1,5 @@
 ---
-status: deferred
+status: dropped
 created: 2026-08-31
 source: IMPROVEMENTS.md#nested-workspaces
 ---
@@ -33,3 +33,6 @@ Interacts with REVIEW.md's "does CLAUDE.md's template still land under 60 lines 
 
 ## Plan
 [Empty until approved.]
+
+## Outcome (2026-11-30)
+Dropped. workspace-scaffold was retired on 2026-11-30 (ticket 021), so the scaffold run this waited on will not happen.

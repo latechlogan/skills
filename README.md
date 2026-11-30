@@ -4,10 +4,10 @@ Logan's Claude Code skills, one folder per skill.
 
 | Skill | What it does |
 | --- | --- |
-| `project-kickoff/` | Plans a new project before any code exists: brief, stack, data model, architecture, trust layer, delivery. It runs as a gated, resumable conversation and leaves the plan in the project's `docs/`. |
-| `workspace-scaffold/` | Retired on 2026-11-30; ticket 022 deletes it. project-kickoff still hands off to it until then. |
+| `project-kickoff/` | Plans a new project before any code exists: brief, stack, data model, architecture, trust layer, delivery. It runs as a gated, resumable conversation, leaves the plan in the project's `docs/`, then hands off to workspace-scaffold. |
+| `workspace-scaffold/` | Gives a repo the files a Claude Code session needs so it never starts green (`CLAUDE.md`, `ROADMAP.md`, `REVIEW.md`, `DECISIONS.md`, `/vet`, `/wrap`) in one shape every repo shares. See `workspace-scaffold/SKILL.md` for the spec. |
 
-Changes to a skill start as a ticket (`/ticket`). `CLAUDE.md` holds the goal and the decisions in force.
+This repo is itself a scaffolded workspace. Changes to any skill go through its own `/ticket` → `/vet` → `/wrap`.
 
 ## Symlink setup
 
@@ -28,16 +28,15 @@ for d in ~/repos/skills/*/; do [ -f "$d/SKILL.md" ] && ln -sfn "${d%/}" ~/.claud
 ## Layout
 
 ```
-CLAUDE.md                                         # goal, decisions in force, rules
+CLAUDE.md, ROADMAP.md, REVIEW.md, DECISIONS.md   # this repo's own core
 tickets/                                          # one ticket sequence for all skills
-.claude/skills/ticket/                            # this repo's own /ticket
-docs/                                             # research behind a decision
+.claude/skills/{ticket,vet,wrap}/                 # this repo's own skills
 project-kickoff/
 ├── SKILL.md                    # principles, phases, hand-off to the scaffold
 ├── references/                 # stack familiarity, code quality gates; consulted mid-phase
 └── assets/                     # templates the phases write into a project's docs/ and .claude/agents/
 workspace-scaffold/
-├── SKILL.md                    # retired
+├── SKILL.md                    # the spec, greenfield path, existing-workspace path
 └── assets/
     ├── skills/                 # /ticket, /vet, /wrap as installed into projects
     └── templates/              # CLAUDE.md, ROADMAP.md, REVIEW.md, DECISIONS.md, tickets-README.md, hooks-example.json

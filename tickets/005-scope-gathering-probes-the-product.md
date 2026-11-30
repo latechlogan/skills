@@ -1,5 +1,5 @@
 ---
-status: dropped
+status: in-progress
 created: 2026-08-28
 source: IMPROVEMENTS.md#scope-gathering-reads-docs-not-product
 ---
@@ -58,6 +58,3 @@ an address the site already published" is the hard case; and a no-op check
 against a code repo (this one). Note that existing-workspace mode runs Step 2
 abbreviated, so a re-run on an ops repo exercises this weakly — the retrodiction
 is the real test.
-
-## Outcome (2026-11-30)
-Dropped. workspace-scaffold was retired on 2026-11-30 (ticket 021), so the scaffold run this waited on will not happen.

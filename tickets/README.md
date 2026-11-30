@@ -2,11 +2,11 @@
 
 One file per ticket, created by /ticket. Naming: `NNN-short-slug.md`. The approved plan lives in the ticket under `## Plan`.
 
-A ticket here is a change to any skill in this repo: a `SKILL.md`, a template or reference it loads, or a project skill. Numbers are one sequence across all skills; name the skill in the title. Wording fixes don't need one.
+A ticket here is a change to any skill in this repo: a `SKILL.md`, a template or reference it loads, or a project skill. Numbers are one sequence across all skills; name the skill in the title. Improvements that reach two occurrences in IMPROVEMENTS.md become tickets; so do template changes Logan asks for directly. Wording fixes don't need one.
 
 ## Status
 
-**This list is closed — these six are the only values.** The commit that finishes a ticket's work sets its status.
+**This list is closed — these six are the only values.** /wrap sets them.
 
 | status | means | still needs attention? |
 | --- | --- | --- |
@@ -19,4 +19,4 @@ A ticket here is a change to any skill in this repo: a `SKILL.md`, a template or
 
 `blocked` and `deferred` both mean "not now," but only `blocked` has a person to chase. Keep them apart.
 
-**Need a seventh word? Don't add it here.** factory-v2 and other workspaces read `status` without knowing this repo, so a new word is a change to the factory's contract (`~/repos/factory-v2/docs/design.md`) and starts as a ticket there.
+**Need a seventh word? Don't add it here.** Log it in `IMPROVEMENTS.md`; at two occurrences it becomes a ticket and `workspace-scaffold/assets/templates/tickets-README.md` changes for every project. That template is the authority — this file mirrors it.

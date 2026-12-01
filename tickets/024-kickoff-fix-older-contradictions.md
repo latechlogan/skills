@@ -68,7 +68,7 @@ All nine steps are done. `/vet`: clear, nothing must-fix. The fixes made after t
 - **jscpd:** its CI guide (jscpd.dev/guides/ci) says `--threshold` is a limit on total duplication, and that "new only" takes `--baseline` with `--fail-on-new-clones`. It was not run: the cold-read agent's install was denied by the permission check and not retried.
 - **Template fill:** a fresh agent filled `assets/trust.md` for a hands-on CLI and a pipeline web app, before the fixes. The freeze appeared only in the second. The pipeline wording moved afterwards but is still behind `IF_PIPELINE`.
 - **Found by the cold read, not fixed:**
-  - Protected `.env*` patterns cover the `.env.example` that Delivery requires.
+  - Protected `.env*` patterns cover the `.env.example` that Delivery requires. (Fixed afterwards the same day, without a ticket: the kickoff now names the files one by one.)
   - `assets/reviewer.md` accepts any explained test change, while `assets/trust.md` lets a finished acceptance test change only when Scope names it.
   - `assets/trust.md` says passing checks mean the code does what the criteria say; they don't prove every criterion has a test.
   - No one is named to fix a frozen test the builder reports as wrong.

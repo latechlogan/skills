@@ -94,7 +94,7 @@ Thresholds are tripwires, not targets: these are starting values, logged as deci
 
 The agent never reads or edits these, in any session:
 
-- {{PATH — e.g. `.env`, `.env.*`}}
+- {{PATH — each `.env` file that holds real values, by name, e.g. `.env`, `.env.local`, `.env.production`; not `.env*` or `.env.*`, which also match the committed `.env.example`}}
 - {{PATH — e.g. `secrets/`}}
 - {{PATH — e.g. production migrations, a directory of real data}}
 

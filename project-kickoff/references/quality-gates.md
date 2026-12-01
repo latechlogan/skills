@@ -23,7 +23,7 @@ Rules for using it:
 | Layering, dependency direction | dependency-cruiser | one `forbidden` rule per arrow: `from: { path: "^src/core" }, to: { path: "^src/adapters" }` | error | Globals that need no import (`fetch`, `Date`, `process`) are banned per directory with eslint `no-restricted-globals` |
 | Function complexity | eslint core, eslint-plugin-sonarjs | `complexity` (cyclomatic; default 20), `sonarjs/cognitive-complexity` (default 15) | `complexity: 10`, cognitive 15 | Cognitive complexity charges for nesting, so it tracks "hard to read" better than cyclomatic does |
 | Function and file size, nesting, parameter count | eslint core | `max-lines-per-function`, `max-depth`, `max-params`, `max-lines` | 50 lines (skip blanks and comments), depth 3, 4 params, 300 lines | `max-params` pushes toward an options object, which is what you want |
-| Duplication | jscpd; `sonarjs/no-identical-functions` | `jscpd src --threshold 0`; brownfield: `--fail-on-new-clones` against a baseline | 0% new | Type-2 and type-3 clones; 224 formats including Astro, Vue, Svelte |
+| Duplication | jscpd; `sonarjs/no-identical-functions` | `jscpd src --threshold 0`, which fails on any duplication in the code it scans, old or new; brownfield: `--baseline .jscpd-baseline.json --fail-on-new-clones`, which fails only on clones the baseline doesn't have | 0% in total; brownfield: no new clones | Type-2 and type-3 clones; 224 formats including Astro, Vue, Svelte |
 | Name shape (case, prefixes) | eslint via typescript-eslint | `@typescript-eslint/naming-convention` | camelCase / PascalCase / UPPER_CASE by kind | Syntax only. Whether the name says the right thing is judgment |
 | Commented-out code | none reliable | — | — | Judgment; the reviewer greps the diff for `^\s*//\s*(const|let|if|return|import|export)` |
 | Formatting | prettier | `prettier --check .` | — | The PostToolUse hook runs `--write` on the touched file |
@@ -39,7 +39,7 @@ Rules for using it:
 | Unused functions, classes, unreachable code | vulture | `vulture src --min-confidence 80` | error | Whole program; ruff's `F` rules are per file |
 | Complexity and size | ruff | `C901` with `max-complexity = 10`; `PLR0912` branches, `PLR0913` arguments, `PLR0915` statements | as listed | |
 | Layering | import-linter | one `layers` or `forbidden` contract per arrow | error | |
-| Duplication | jscpd | as above | 0% new | |
+| Duplication | jscpd | as above | as above | |
 | Name shape | ruff | `N` (pep8-naming) | error | |
 | Formatting | ruff | `ruff format --check` | — | |
 | Skipped tests | ruff | `TID251` (banned-api): ban `pytest.mark.skip`, `pytest.skip` and `unittest.skip` under `[tool.ruff.lint.flake8-tidy-imports.banned-api]` | error | It flags uses, not only imports. pytest has no focus marker (selection happens on the command line), so skips are the whole row. Add `pytest.mark.xfail` if expected failures shouldn't land either |

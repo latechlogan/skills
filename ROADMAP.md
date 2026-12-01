@@ -8,7 +8,7 @@ One repo holds all of Logan's skills, and adding a skill is a new folder plus a 
 ## This cycle's focus
 0. **The first kickoff after ticket 023** is the real test of that ticket and of 018 and 019 before it. 023 rebuilt project-kickoff as an interview and then one reviewed plan. The plan stage was dry-run once on a brief cut from purser's; the interview has never been run. Watch what the five plan reviewers cost and which of them only repeat the others. Expect a follow-up ticket.
 1. **Ticket 022's update tickets** sit uncommitted in the thirteen scaffolded repos, one each. Run purser's and one Webflow child's first (code, and a repo where editing is publishing). If either shows a wording problem, fix the generator's wording and rewrite the other eleven before they run. 022 closes after a week of work shows whether sessions stop less.
-2. **Ticket 024** fixes the contradictions 023's dry run found in project-kickoff's older text. Waiting on Logan's approval of its plan.
+2. **What 024's cold read left.** 024 fixed the contradictions 023's dry run found. Its cold read found more in older text, listed in its outcome. Take them up with whatever the first kickoff turns up, not before.
 3. **The next skill.** Logan has one in mind. Start it as `<name>/` with a ticket, symlink it, and log anything the repo's shape made awkward.
 4. **workspace-scaffold ticket 005** closes on the next greenfield ops-repo scaffold.
 5. **workspace-scaffold ticket 008** stays deferred until a third non-standalone workspace exists.

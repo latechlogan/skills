@@ -74,7 +74,7 @@ A file that could sit in two rows is a boundary finding — fix the table or the
 
 ## Build order
 
-Vertical slices, thin and end to end. Never a full layer before the next slice.
+Vertical slices, each thin and end to end. {{IF_A_LAYER_GOES_FIRST: After the walking skeleton, {{LAYER}} is completed before the slices that need it, because {{REASON}}.}}
 
 1. **Walking skeleton:** {{THINNEST_PATH}} — tested, deployed to {{TARGET}}
 2. {{SLICE_2}}

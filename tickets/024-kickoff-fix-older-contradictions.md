@@ -1,5 +1,5 @@
 ---
-status: open
+status: done
 created: 2026-11-30
 source: request
 ---
@@ -39,7 +39,7 @@ Does NOT touch: workspace-scaffold, the hand-off mapping table, the stage struct
 - **Tickets 018 and 019** added the freeze and the build-order rule on purpose. This narrows one and softens one; log both as a decision line that says which earlier lines it changes.
 - **The factory's contract** ("no hook that blocks every push or every stop") is the factory's wording and is restated, not reworded.
 
-## Plan (proposed)
+## Plan
 
 1. **Principle 6 and `assets/trust.md` "Where the checks run."** Replace "three gates no session can skip" with what holds: CI and branch rules are mechanisms and hold for every session, provided the agent can't merge to the production branch with the user's credentials; approval of the unit of work is a recorded convention (`approved:`), not a mechanism. Add one item to the Trust layer facet: state who can merge to the production branch, and if an agent can, say that the ship gate is then a convention too.
 2. **Who approves acceptance criteria.** One sentence in both files: the user approves them, or the spec-reviewer does where the unit of work is a ticket, escalating to the user per the escalation list.
@@ -54,3 +54,30 @@ Does NOT touch: workspace-scaffold, the hand-off mapping table, the stage struct
 **Verification:** a cold read of principle 6, the Trust layer facet and `assets/trust.md` by a fresh agent, asked to list every place two sentences disagree. Fill `assets/trust.md` once for a hands-on project and once for a pipeline project and check the freeze appears only in the second.
 
 **What this won't catch:** whether the plan stage reads better in a real kickoff. That is 023's open test, and this ticket rides on it.
+
+## Outcome (2026-11-30)
+All nine steps are done. `/vet`: clear, nothing must-fix. The fixes made after the cold read were checked by reading the diff; the cold read was not run again.
+
+- **Changed from the plan:**
+  - Step 1: CI only reports, and a branch rule that requires it is what blocks a merge, so each gate now says what holds it. `assets/trust.md`'s gates table has a `Held by` column and a line on who can merge. The text also covers a repo with no branch rules.
+  - Step 3: the ticket's author doesn't write the frozen tests; the pipeline's own stage does (factory-v2's lock stage, `docs/design.md`). The spec-reviewer template already said a ticket comes with no tests.
+  - Step 4: a layer can go first only after the walking skeleton, which stays slice one.
+  - Step 5: the hook stays. The claim that a session that changed nothing is "never blocked" was wrong: a session that inherits a red check is blocked for one correction round. The kickoff now says so.
+- **Outside Scope, needed to meet Done or keep the skill consistent:** `assets/reviewer.md` lost its freeze rule (the pipeline's gate checks the freeze, and the reviewer agent is for hands-on sessions). Small matching edits in `assets/spec-reviewer.md`, `assets/architecture.md`, `assets/lenses/architecture.md`, and the branch-rules and agent-pipeline items in `SKILL.md`'s Delivery facet. `.claude/skills/ticket/SKILL.md` also named `career-trajectory`, which a search of the home folder five levels deep didn't find.
+- **Hand-off:** the mapping table is unchanged. Its `## Protected paths` row sends that whole section to `permissions.deny`, so it covers the commands listed there. The row doesn't mention commands by name.
+- **jscpd:** its CI guide (jscpd.dev/guides/ci) says `--threshold` is a limit on total duplication, and that "new only" takes `--baseline` with `--fail-on-new-clones`. It was not run: the cold-read agent's install was denied by the permission check and not retried.
+- **Template fill:** a fresh agent filled `assets/trust.md` for a hands-on CLI and a pipeline web app, before the fixes. The freeze appeared only in the second. The pipeline wording moved afterwards but is still behind `IF_PIPELINE`.
+- **Found by the cold read, not fixed:**
+  - Protected `.env*` patterns cover the `.env.example` that Delivery requires.
+  - `assets/reviewer.md` accepts any explained test change, while `assets/trust.md` lets a finished acceptance test change only when Scope names it.
+  - `assets/trust.md` says passing checks mean the code does what the criteria say; they don't prove every criterion has a test.
+  - No one is named to fix a frozen test the builder reports as wrong.
+  - `references/quality-gates.md` calls new dependencies "already ask-first"; the dependency policy says to log them.
+  - Mutation testing is "a check that must hold", but the reviewer treats a low score as should-fix. Nothing says whether slow CI jobs must be required checks.
+  - `assets/trust.md` says a check outside the check command isn't enforced, but also allows CI jobs; its ordered list of what the command runs leaves out several tools.
+  - The trust lens requires every escalation trigger to be irreversible or outward-facing; two on the starting list aren't. The spec-reviewer must quote a ticket line even for the two-round limit, and that limit depends on its own Step 2.
+  - The spec-reviewer reads the brief's Decisions section, which the hand-off deletes.
+  - `assets/trust.md` lists the format and pre-push hooks as installed. The format hook is only offered later, and no hand-off row installs pre-push.
+  - The no-deploy skip mentions only pull-request checks, and doesn't say what the production branch is.
+  - Smaller template problems: nested `}}}}` markers, a missing space before "and" in the brief's CI line, no marker for removing the Stop line, `{{BASE}}` undefined, and `npm view` in the reviewer for Python projects.
+  - workspace-scaffold (`SKILL.md` and `stop-check.sh`) makes the same "never blocked" claim about the Stop hook. It was out of scope here.

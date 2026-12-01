@@ -28,7 +28,7 @@ source: request
 [Which files, named from the repo root (`project-kickoff/SKILL.md`, `workspace-scaffold/assets/templates/REVIEW.md`). What it does NOT touch. If it touches the kickoff → scaffold hand-off, name both sides.]
 
 ## Done looks like
-[Observable — e.g. "existing-workspace mode run on career-trajectory proposes exactly N operations and nothing else."]
+[Observable — e.g. "existing-workspace mode run on [a scaffolded repo] proposes exactly N operations and nothing else."]
 
 ## Boundary
 [workspace-scaffold: does it hold for a non-code repo? Does it change the wrap-residue contract or a step label? If yes, which scaffolded repos need migrating. Other skills: what existing projects or hand-offs does it affect?]

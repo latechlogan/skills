@@ -8,9 +8,9 @@ Passing checks mean the code does what the acceptance criteria say and nothing m
 
 ## Acceptance criteria
 
-Every {{UNIT_OF_WORK}} carries a `## Done looks like` section written as checkable statements, approved by the user before implementation starts. Tests are named after the criteria they prove ({{NAMING_CONVENTION_EXAMPLE}}). A test that doesn't trace to a criterion is either a regression guard for a logged learning or a candidate for deletion.
+Every {{UNIT_OF_WORK}} carries a `## Done looks like` section written as checkable statements. The criteria are approved before the build, by {{APPROVER — "the user"; when the unit of work is a ticket, "the user or the spec-reviewer, which escalates to the user whatever the escalation list names"}}. Tests are named after the criteria they prove ({{NAMING_CONVENTION_EXAMPLE}}). A test that doesn't trace to a criterion is either a regression guard for a logged learning or a candidate for deletion.
 
-A {{UNIT_OF_WORK}}'s acceptance tests are frozen while it is being built: a builder that finds one wrong stops and says so. Once it is done they are regression tests, and a later {{UNIT_OF_WORK}} may change one only when its Scope names the file and the change.
+Once a {{UNIT_OF_WORK}} is done, its acceptance tests are regression tests, and a later {{UNIT_OF_WORK}} may change one only when its Scope names the file and the change. {{IF_PIPELINE: When the agent pipeline builds a ticket, a separate stage writes its acceptance tests before the build, and they are frozen until the ticket is done: a builder that finds one wrong stops and says so. The pipeline's gate checks this.}}
 
 ## Test layers
 
@@ -28,13 +28,15 @@ Tests run against {{FIXTURES_FROM_DATA_MODEL}}; see `docs/data-model.md`.
 
 ## Where the checks run
 
-A check blocks only someone who can fix it. Three gates hold, and no session can skip them; everything else is feedback.
+A check blocks only someone who can fix it. There are three gates, each as strong as what holds it; everything else is feedback.
 
-| Gate | Runs | Holds |
-|---|---|---|
-| Approved {{UNIT_OF_WORK}} | {{HOW_APPROVAL_IS_RECORDED — e.g. a non-empty `approved:` on the ticket}} | What goes in |
-| CI (`{{WORKFLOW_PATH}}`) | `{{CHECK_COMMAND}}` on the pull requests and pushes `docs/brief.md` `## Delivery` names, superseded pull-request runs cancelled{{IF_SLOW_CHECKS: ; plus {{SLOW_CHECK_JOBS — e.g. mutation testing on pull requests touching `src/core/`}}}} | What merges |
-| Branch rules | `{{PRODUCTION_BRANCH}}` takes only a pull request with CI green; no force-push or delete | What ships |
+| Gate | Runs | Decides | Held by |
+|---|---|---|---|
+| Approved {{UNIT_OF_WORK}} | {{HOW_APPROVAL_IS_RECORDED — e.g. a non-empty `approved:` on the ticket}} | What goes in | Convention: any session can write it. {{IF_PIPELINE: The pipeline refuses a ticket without it.}} |
+| CI (`{{WORKFLOW_PATH}}`) | `{{CHECK_COMMAND}}` on the pull requests and pushes `docs/brief.md` `## Delivery` names, superseded pull-request runs cancelled{{IF_SLOW_CHECKS: ; plus {{SLOW_CHECK_JOBS — e.g. mutation testing on pull requests touching `src/core/`}}}} | What merges | {{BRANCH_RULE_REQUIRING_THE_CHECK_ON_THE_MAIN_BRANCH — or "convention: CI reports, nothing blocks the merge"}} |
+| Branch rules | {{`PRODUCTION_BRANCH` takes only a pull request with CI green; no force-push or delete — or "none"}} | What ships | {{GITHUB_BRANCH_RULES — or "nothing: not available on this plan"}} |
+
+**Who can merge to `{{PRODUCTION_BRANCH}}`:** {{WHO}}. {{AGENT_CREDENTIALS — whether a hands-on session's can merge there, and whether they can bypass or change the branch rules (or "there are no branch rules"); then the same for the pipeline's, if there is one}}. {{IF_AN_AGENT_CAN_MERGE: The user's say over what ships is therefore a convention.}} {{IF_NO_RULES_OR_AN_AGENT_CAN_BYPASS_OR_CHANGE_THEM: The green check is therefore a convention too.}}
 
 A check that must hold is in the check command or a CI job on the pull request. `/vet` may run a slow one earlier in a hands-on session; it is never the only place one runs.
 
@@ -45,7 +47,7 @@ A check that must hold is in the check command or a CI job on the pull request. 
 **Mechanical (the check command, which CI runs).** Hooks add feedback on top, and nothing depends on them holding:
 
 - PostToolUse on Edit|Write: `{{FORMATTER}}`
-- Stop (optional): `{{CHECK_COMMAND_OR_FAST_SUBSET}}`, skipped when nothing changed since its last green run
+- Stop (optional): `{{CHECK_COMMAND_OR_FAST_SUBSET}}`, skipped when nothing changed since its last green run; a red result blocks for one correction round, then lets the session stop. Because it skips after a green run, it is not the "hook that blocks every stop" an agent pipeline rules out
 - Pre-push: the secrets scan only (`{{SCANNER}}`). A pushed secret is the one thing a later check can't undo. It is best-effort, skipped by `--no-verify` or a clone without the hook set up, so the check command's secrets scan in CI is the backstop: it can't unpush a secret, but it flags one to rotate
 
 **Judgment (REVIEW.md):**
@@ -64,7 +66,7 @@ Same split. A check that isn't in `{{CHECK_COMMAND}}` isn't enforced; a question
 | Unused locals, params, imports | {{LINT_RULE}} | error |
 | Unused exports, files, dependencies | {{KNIP_OR_VULTURE}} | error |
 | Function size and complexity | {{RULES}} | {{THRESHOLDS — e.g. complexity 10, cognitive 15, 50 lines, depth 3, 4 params}} |
-| Duplication | {{JSCPD}} | {{ZERO_NEW_OR_BASELINE}} |
+| Duplication | {{JSCPD}} | {{ZERO_IN_TOTAL_OR_NO_NEW_CLONES_AGAINST_A_BASELINE}} |
 | Layering — the arrows in `docs/architecture.md` | {{DEPCRUISE_OR_IMPORT_LINTER}} | error |
 | Name shape | {{NAMING_RULE}} | error |
 | Focused or disabled tests | {{TEST_LINT_RULES — e.g. `vitest/no-focused-tests`, `vitest/no-disabled-tests`}} | error |
@@ -96,10 +98,14 @@ The agent never reads or edits these, in any session:
 - {{PATH — e.g. `secrets/`}}
 - {{PATH — e.g. production migrations, a directory of real data}}
 
-This is enforced, not asked for, and it keeps a secret out of the session transcript as well as the repo. Two things enforce it, both in [`.claude/settings.json`](../.claude/settings.json) (user approves — hooks run shell commands); that file is their one home, so it isn't copied here:
+For these paths this is enforced, not only asked for, and it keeps a secret out of the session transcript as well as the repo. Two things enforce it, both in [`.claude/settings.json`](../.claude/settings.json) (user approves — hooks run shell commands); that file is their one home, so it isn't copied here:
 
 - `permissions.deny` entries keep the Read and Edit tools off these paths.
 - A PreToolUse guard on Bash, `{{GUARD_SCRIPT — e.g. .claude/hooks/bash-guard.sh}}`, because a deny rule on Read does not stop `cat` on the same file. It blocks every mention of a protected path by default, with a short named list of exceptions ({{EXCEPTIONS}}). It is best-effort: it catches accidents in command text, and a command can reach a file without naming it.
+
+{{IF_PROTECTED_COMMANDS: The agent never runs these commands. Each is a Bash rule in the same file's `permissions.deny`. The rule matches command text, so it is best-effort; {{WHETHER_THE_CREDENTIAL_IS_KEPT_OUT_OF_SESSIONS}}.
+
+- {{COMMAND — e.g. the host's production deploy}}}}
 
 ## Mutation testing
 

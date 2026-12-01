@@ -15,7 +15,7 @@ You don't judge whether the work is a good idea. The project docs already decide
 
 ## Inputs
 
-- The ticket: `tickets/NNN-slug.md`. It comes alone, with no tests: whoever builds it writes the acceptance tests from its `## Done looks like` afterwards.
+- The ticket: `tickets/NNN-slug.md`. It comes alone, with no tests: the acceptance tests are written from its `## Done looks like` after it is approved.
 - The round number (1 or 2)
 
 Read before judging: `docs/brief.md` (Done looks like, Explicitly out of scope, Constraints, Must never happen, Stack, Decisions), `docs/architecture.md`, `docs/data-model.md` if it exists, `docs/trust.md`, `DECISIONS.md`, and `ROADMAP.md`.

@@ -12,4 +12,4 @@ Report findings only; don't edit files and don't rewrite the plan. For each find
 - **Size for the job.** More layers, ports or services than this brief needs; or too few for the constraints it names (a quota, an offline requirement, two entry points).
 - **The placement table.** Could a new file sit in two rows? Does every forbidden arrow have a tool that can enforce it in the Trust layer?
 - **First interface and UI plan.** Is there a way to use the thing on day one? If a UI is built in v1, does the brief's use and upkeep justify it?
-- **Build order.** Is slice one the thinnest end-to-end path, running where it will really run? Does any slice build a whole layer ahead of need?
+- **Build order.** Is slice one the thinnest end-to-end path, running where it will really run? Does any slice build a whole layer ahead of need, without a stated reason that the slices using it can't be correct until it is complete?

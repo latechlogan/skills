@@ -1,7 +1,8 @@
 ---
-status: open
+status: done
 created: 2026-12-08
 source: request
+approved: 2026-12-09
 ---
 
 # 025 — workspace-scaffold: /wrap names a PR by number, never as merged or waiting
@@ -40,8 +41,10 @@ This doesn't match the current focus in ROADMAP.md ("the shape changes for defec
 
 ## Plan
 
-(proposed)
-
 1. Edit `workspace-scaffold/assets/skills/wrap.md` step 1. After "never silently rewrite direction.", add: "When the work went through a PR, name it by its number only, never whether it's merged or waiting: GitHub holds that, and writing it here makes every merge need a PR of its own."
 2. Test: run workspace-scaffold into a throwaway folder in the session scratchpad. Confirm the installed /wrap carries the sentence and nothing else changed against the template. Remove the folder.
 3. /vet against `REVIEW.md`, then log a dated line in `DECISIONS.md` and set this ticket to done.
+
+## Outcome
+
+Done 2026-12-09. Step 1 of `workspace-scaffold/assets/skills/wrap.md` carries the sentence, after "never silently rewrite direction." Tested by copying the template into a throwaway folder the way Step 4 installs it: the installed /wrap has the sentence, and it is the template's only change. /vet: clear. Step 3b doesn't audit skill bodies, so existing repos see no operation; only rm-weekly has the rule, from its PR 30. Whether any other repo gets it is still Logan's call.

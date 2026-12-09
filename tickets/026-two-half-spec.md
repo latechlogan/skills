@@ -21,7 +21,7 @@ Make the `/ticket` that workspace-scaffold installs write tickets in two halves:
   - A UI ticket links a wireframe; a text sketch doesn't show a screen.
   - When a minor choice affects what Logan sees, say what it adds to the build.
   - Length alone isn't the test: 1,045 words read fine.
-- **The door** (`factory-v2/tickets/027-one-way-doors-wait-for-acceptance.md`): frontmatter `door: one-way | two-way`, explained in the first half. One-way means hard to undo, like sending an email or dropping data. The factory will hold a one-way PR in draft until Logan accepts it. Whether a missing `door:` is refused is 027's open question; match whatever 027 decides.
+- **The door** (`factory-v2/tickets/027-one-way-doors-wait-for-acceptance.md`): frontmatter `door: one-way | two-way`, explained in the first half. One-way means hard to undo, like sending an email or dropping data. The factory will hold a one-way PR in draft until Logan accepts it. A ticket without `door:` is refused at pickup (factory-v2 DECISIONS.md 2026-12-09), so `/ticket` must always write it.
 - **Interview:** only for big or unclear tickets. Rounds of 3–4 questions; say what's left and allow a pause. The pilot's long interview, plus its planner comparison, was "a terrible experience" because of the time. Two independent planners are dropped and must not appear.
 - **Inbox:** GitHub Issues as the inbox suits actively maintained codebases, not side projects. `FOLLOWUPS.md` stays the default. project-kickoff may offer Issues for a long-lived project; nothing else changes here.
 - Ticket 023 here (project-kickoff, grill first) is in progress and touches the same skill. Coordinate: don't edit `project-kickoff/SKILL.md`'s interview section while 023 is open; this ticket changes only `assets/spec-reviewer.md` in project-kickoff.
@@ -38,7 +38,6 @@ Make the `/ticket` that workspace-scaffold installs write tickets in two halves:
 - A test scaffold into a throwaway folder shows both.
 
 ## Boundary
-- Wait for factory-v2 027's decision on a missing `door:` before writing that rule.
 - Ask first before changing purser.
 
 ## Plan (proposed)

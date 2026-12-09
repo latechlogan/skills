@@ -23,7 +23,7 @@ A ticket is where something surfaced now gets parked for later with its context 
 
 ## Approved
 
-`approved:` in the frontmatter is empty until someone with the say approves the ticket's plan, then holds that date (`approved: 2026-11-26`). It means the same in every repo: this plan was approved. Other workspaces and tools read it — an agent pipeline's pickup refuses a ticket without it — so don't reuse it for anything else. It is not a status: a ticket can be `open` and approved, waiting to be picked up.
+`approved:` in the frontmatter is empty until someone with the say approves the ticket's plan, then holds that date (`approved: 2026-11-26`). It means the same in every repo: this plan was approved, so a session may carry the ticket to done. Because the meaning is shared, don't reuse it for anything else. It is not a status: a ticket can be `open` and approved, waiting to be picked up.
 
 ## Kind
 

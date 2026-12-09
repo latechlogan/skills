@@ -1,6 +1,6 @@
 # {{PROJECT_NAME}} — Trust layer
 
-<!-- Written by project-kickoff. Read when writing a unit of work, writing tests, adding a check, or deciding whether green means done. When the unit of work is a ticket, /ticket reads the escalation list and dispatches the spec-reviewer; /vet reads this and dispatches the reviewer. -->
+<!-- Written by project-kickoff. Read when writing a unit of work, writing tests, adding a check, or deciding whether green means done. When the unit of work is a ticket, /ticket dispatches the spec-reviewer; /vet reads this and dispatches the reviewer. -->
 
 ## What green means here
 
@@ -8,9 +8,9 @@ Passing checks mean the code does what the acceptance criteria say and nothing m
 
 ## Acceptance criteria
 
-Every {{UNIT_OF_WORK}} carries a `## Done looks like` section written as checkable statements. The criteria are approved before the build, by {{APPROVER — "the user"; when the unit of work is a ticket, "the user or the spec-reviewer, which escalates to the user whatever the escalation list names"}}. Tests are named after the criteria they prove ({{NAMING_CONVENTION_EXAMPLE}}). A test that doesn't trace to a criterion is either a regression guard for a logged learning or a candidate for deletion.
+Every {{UNIT_OF_WORK}} carries a `## Done looks like` section written as checkable statements. The criteria are approved before the build, by the user{{IF_TICKETS: , after the spec-reviewer has checked them}}. Tests are named after the criteria they prove ({{NAMING_CONVENTION_EXAMPLE}}). A test that doesn't trace to a criterion is either a regression guard for a logged learning or a candidate for deletion.
 
-Once a {{UNIT_OF_WORK}} is done, its acceptance tests are regression tests, and a later {{UNIT_OF_WORK}} may change one only when its Scope names the file and the change. {{IF_PIPELINE: When the agent pipeline builds a ticket, a separate stage writes its acceptance tests before the build, and they are frozen until the ticket is done: a builder that finds one wrong stops and says so. The pipeline's gate checks this.}}
+Once a {{UNIT_OF_WORK}} is done, its acceptance tests are regression tests, and a later {{UNIT_OF_WORK}} may change one only when its Scope names the file and the change.
 
 ## Test layers
 
@@ -32,13 +32,13 @@ A check blocks only someone who can fix it. There are three gates, each as stron
 
 | Gate | Runs | Decides | Held by |
 |---|---|---|---|
-| Approved {{UNIT_OF_WORK}} | {{HOW_APPROVAL_IS_RECORDED — e.g. a non-empty `approved:` on the ticket}} | What goes in | Convention: any session can write it. {{IF_PIPELINE: The pipeline refuses a ticket without it.}} |
+| Approved {{UNIT_OF_WORK}} | {{HOW_APPROVAL_IS_RECORDED — e.g. a non-empty `approved:` on the ticket}} | What goes in | Convention: only the user's approval sets it, and nothing stops a session writing it. |
 | CI (`{{WORKFLOW_PATH}}`) | `{{CHECK_COMMAND}}` on the pull requests and pushes `docs/brief.md` `## Delivery` names, superseded pull-request runs cancelled{{IF_SLOW_CHECKS: ; plus {{SLOW_CHECK_JOBS — e.g. mutation testing on pull requests touching `src/core/`}}}} | What merges | {{BRANCH_RULE_REQUIRING_THE_CHECK_ON_THE_MAIN_BRANCH — or "convention: CI reports, nothing blocks the merge"}} |
 | Branch rules | {{`PRODUCTION_BRANCH` takes only a pull request with CI green; no force-push or delete — or "none"}} | What ships | {{GITHUB_BRANCH_RULES — or "nothing: not available on this plan"}} |
 
-**Who can merge to `{{PRODUCTION_BRANCH}}`:** {{WHO}}. {{AGENT_CREDENTIALS — whether a hands-on session's can merge there, and whether they can bypass or change the branch rules (or "there are no branch rules"); then the same for the pipeline's, if there is one}}. {{IF_AN_AGENT_CAN_MERGE: The user's say over what ships is therefore a convention.}} {{IF_NO_RULES_OR_AN_AGENT_CAN_BYPASS_OR_CHANGE_THEM: The green check is therefore a convention too.}}
+**Who can merge to `{{PRODUCTION_BRANCH}}`:** {{WHO}}. {{AGENT_CREDENTIALS — whether a session's can merge there, and whether they can bypass or change the branch rules (or "there are no branch rules")}}. {{IF_AN_AGENT_CAN_MERGE: The user's say over what ships is therefore a convention.}} {{IF_NO_RULES_OR_AN_AGENT_CAN_BYPASS_OR_CHANGE_THEM: The green check is therefore a convention too.}}
 
-A check that must hold is in the check command or a CI job on the pull request. `/vet` may run a slow one earlier in a hands-on session; it is never the only place one runs.
+A check that must hold is in the check command or a CI job on the pull request. `/vet` may run a slow one earlier; it is never the only place one runs, because a session can skip it.
 
 **Scheduled, not gating:** the dependency audit (`{{AUDIT_COMMAND — e.g. npm audit --audit-level=high}}`) runs weekly in `{{AUDIT_WORKFLOW_PATH}}`. It is not in the check command: a new advisory fails for reasons unrelated to the change being checked, and the builder may not be allowed to edit the dependencies. A failed run reaches the user.
 
@@ -47,7 +47,7 @@ A check that must hold is in the check command or a CI job on the pull request. 
 **Mechanical (the check command, which CI runs).** Hooks add feedback on top, and nothing depends on them holding:
 
 - PostToolUse on Edit|Write: `{{FORMATTER}}`
-- Stop (optional): `{{CHECK_COMMAND_OR_FAST_SUBSET}}`, skipped when nothing changed since its last green run; a red result blocks for one correction round, then lets the session stop. Because it skips after a green run, it is not the "hook that blocks every stop" an agent pipeline rules out
+- Stop (optional): `{{CHECK_COMMAND_OR_FAST_SUBSET}}`, skipped when nothing changed since its last green run; a red result blocks for one correction round, then lets the session stop
 - Pre-push: the secrets scan only (`{{SCANNER}}`). A pushed secret is the one thing a later check can't undo. It is best-effort, skipped by `--no-verify` or a clone without the hook set up, so the check command's secrets scan in CI is the backstop: it can't unpush a secret, but it flags one to rotate
 
 **Judgment (REVIEW.md):**
@@ -111,25 +111,13 @@ For these paths this is enforced, not only asked for, and it keeps a secret out 
 
 {{ENABLED_OR_SKIPPED}} — {{REASON}}. {{IF_ENABLED: Tool: `{{STRYKER_OR_MUTMUT}}`; scope: `{{CORE_PATHS}}`; threshold: {{PERCENT}}; runs as a CI job on pull requests that touch `{{CORE_PATHS}}` (`{{COMMAND}}`). `/vet` may run it earlier; never the Stop hook.}}
 
-## Escalation list
-
-<!-- Only when the unit of work is a ticket. Otherwise delete this section and the spec-reviewer line under The reviewers, and reword that section's opening for one reviewer. -->
-
-The spec-reviewer must escalate to the user, rather than approve, if a {{UNIT_OF_WORK}} does any of these:
-
-- {{TRIGGER — something that can't be taken back, e.g. a migration that drops or rewrites stored data}}
-- {{TRIGGER — something that reaches outside the repo, e.g. sends a message, publishes, spends money, calls a write endpoint on a real account}}
-- Touches a must-never item in `docs/brief.md` or a protected path
-- Goes beyond the brief's Done looks like, or into Explicitly out of scope
-- Still isn't approved after two rounds
-
-The list is mechanical so the reviewer never weighs whether a change "really matters", and short because every trigger is a {{UNIT_OF_WORK}} that waits for the user. A new dependency, a changed interface, or a reversed decision is not on it: the {{UNIT_OF_WORK}} says so in its Scope, the reviewer checks it, and git undoes it.
-
 ## The reviewers
+
+<!-- The spec-reviewer line only when the unit of work is a ticket. Otherwise delete it and reword this opening for one reviewer. -->
 
 Independent agents, each with its own context. Neither reads the conversation that produced the work — that separation is the point.
 
-- **`.claude/agents/spec-reviewer.md`** (when the unit of work is a ticket), before the build, on the {{UNIT_OF_WORK}} alone: does it faithfully and checkably implement the docs, and does it hit the escalation list? It returns approve, changes, or escalate; `/ticket` sets `approved:` on approve.
+- **`.claude/agents/spec-reviewer.md`** (when the unit of work is a ticket), before the user sees it, on the {{UNIT_OF_WORK}} alone: does it faithfully and checkably implement the docs? It returns ready or changes, and never approves. `/ticket` applies its changes, then shows the user, whose approval alone sets `approved:`.
 - **`.claude/agents/reviewer.md`**, after the build: it receives the {{UNIT_OF_WORK}} and the diff, reads this file and REVIEW.md, runs the check command, and reports must fix / should fix / fine.
 
 ## For /vet

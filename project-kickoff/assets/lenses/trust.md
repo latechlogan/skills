@@ -11,5 +11,4 @@ Report findings only; don't edit files and don't rewrite the plan. For each find
 - **Slow checks.** Each one placed in a CI job, and the minutes it costs counted in Delivery's estimate.
 - **Independence.** Can a builder weaken the tests it is graded by without anyone seeing? Are focused and disabled tests caught?
 - **Weight for the job.** Mutation testing, end-to-end tests or reviewers a project this size doesn't need; or missing where wrong-and-green would be expensive.
-- **The escalation list.** Every trigger should be something that can't be taken back or that reaches outside the repo. Flag a trigger that would make routine work wait for the user, and anything irreversible in this project that's missing.
 - **Protected paths and must-never rules.** Each row of the brief's `Must never happen` table: is the mechanism in `Held by` real, and is `Doesn't stop` honest about the ways around it? Is a row that holds two rules split?

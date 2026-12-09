@@ -10,6 +10,5 @@ Report findings only; don't edit files and don't rewrite the plan. For each find
 - **The path to production.** Deploy path, rollback, and who can trigger each. Does anything reach production without CI green?
 - **Secrets.** Which ones CI has, and what the tests do without the ones it doesn't.
 - **Failure modes.** Each external dependency in the brief: what happens when it is down or slow, and is the operation safe to retry?
-- **Agent pipeline.** If the brief says one will build here: one check command CI also runs, a command for named test files, a setup command, CI on pull requests, no hook that blocks every push or stop.
 - **Unit of work.** Tickets unless the brief gives a specific reason. If it's something else, is the reason in the brief, and does it still leave a checkable finish line?
 - **What only the user can switch on.** Branch rules, Dependabot: named for the hand-off?

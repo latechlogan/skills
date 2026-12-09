@@ -1,7 +1,8 @@
 ---
-status: open
+status: done
 created: 2026-12-09
 source: request
+approved: 2026-12-09
 ---
 
 # 027 — workspace-scaffold and project-kickoff: decide what stays now that the factory is gone
@@ -45,10 +46,25 @@ Logan abandoned factory, factory-v2 and their skills on 2026-12-09. Find everyth
 - **Scaffolded repos:** if `approved:` leaves the shape or changes meaning, the outcome lists which repos' `tickets/README.md` say otherwise. Updating them is a separate, ask-first step.
 
 ## Plan
-(proposed)
-
 1. Read each item in context in both folders, plus the decision lines and tickets that added them, and look for restated copies the search missed.
 2. Bring Logan one list: each item, what it does today without the factory, and a recommendation (keep, reword or cut) with the alternative. **Stop here for his calls.** This is the one stop the plan names.
 3. Make the changes, one item at a time: scaffold first, then kickoff, then the hand-off row they share.
 4. Test: the search from Done looks like, and the dry read of project-kickoff on purser's brief, checking the hand-off rows.
 5. `/vet`, `DECISIONS.md` lines, ticket to done, commit, push.
+
+## Outcome (2026-12-09)
+
+Logan took all seven recommendations.
+
+1. `approved:` stays in the shape. Its reason is now "the plan was approved, so a session may carry the ticket to done" (`workspace-scaffold/SKILL.md`, `assets/templates/tickets-README.md`).
+2. `/ticket`'s FOLLOWUPS.md rule is cut.
+3. The spec-reviewer is an advisor. It returns ready or changes, never approves, and has no escalation list or round numbers. The scaffold's `/ticket` sends it the draft, applies its changes (two rounds at most), then shows the user. Only the user's approval sets `approved:`. Changed: `project-kickoff/assets/spec-reviewer.md`, `assets/trust.md`, `assets/lenses/trust.md`, `SKILL.md` (Trust layer and hand-off row), `workspace-scaffold/assets/skills/ticket.md`.
+4. Principle 6 drops the factory.
+5. The agent-pipeline question and everything it switched on are gone: the interview coverage item, the brief's row and Delivery bullet, the Delivery facet bullet with the test freeze, the CI-minutes note, the delivery lens line, the Commands hand-off row, and the `IF_PIPELINE` parts of `assets/trust.md`. The regression rule for finished tests stays. "hands-on session", which only meant something next to a pipeline, is gone too.
+6. Tickets stay the kickoff's default, for the scaffold's reason: discrete deliverables with a finish line.
+7. `ROADMAP.md`'s Current goal notes that factory-v2 is gone and why `approved:` stays.
+
+**Tested.** A search of both folders finds nothing left but two "bug factory" idioms. A fresh agent read project-kickoff cold against purser's brief: nothing asks about or plans for a pipeline, and every hand-off row still matches the scaffold. It raised four wording points. One was fixed: `assets/trust.md`'s approval gate now says "only the user's approval sets it, and nothing stops a session writing it". Three were left as they are, since each is still true without the factory: principle 6 calling approval a convention, "pushes that are red on purpose", and the spec-reviewer getting a ticket "with no tests". /vet: clear.
+
+**Leftovers in scaffolded repos, not touched (ask-first):** only purser has any: `FOLLOWUPS.md`, `.claude/agents/spec-reviewer.md` (old approve/escalate version) and `.claude/skills/ticket/SKILL.md` (FOLLOWUPS and escalate rules). No other repo's `tickets/README.md` mentions the pipeline.
+

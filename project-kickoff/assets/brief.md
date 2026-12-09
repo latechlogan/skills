@@ -34,7 +34,6 @@
 | Secrets | {{WHAT_THEY_ARE_AND_WHETHER_CI_HAS_THEM}} | |
 | External APIs | {{NAME_AND_QUOTA}} | |
 | Deadline | {{DATE_OR_NONE}} | |
-| Agent pipeline | {{WILL_THE_FACTORY_BUILD_TICKETS_HERE — yes, no, or later}} | |
 
 <!-- Design response is stage 2's column: what the plan does about each constraint. -->
 
@@ -88,12 +87,6 @@
 - **Branch rules:** `{{PRODUCTION_BRANCH}}` takes only a pull request with CI green (user switches them on in repo settings)
 - **Pre-push:** the secrets scan only (`{{SCANNER}}`)
 - **Dependency audit:** weekly scheduled workflow, not in the check command
-- **Agent pipeline:** {{YES_OR_NO_AND_WHY}}. {{IF_YES: The repo provides what the factory (`factory-v2`, which owns this contract) needs:
-  - one check command, the same one CI runs: `{{CHECK_COMMAND}}`
-  - a command that runs named test files: `{{NAMED_TESTS_COMMAND — e.g. npx vitest run {files}}}`
-  - a setup command for a fresh checkout: `{{SETUP_COMMAND — e.g. npm ci}}`
-  - CI on pull requests into `{{MAIN_BRANCH}}`
-  - no hook that blocks every push or every stop}}
 - **Config:** validated at startup; `.env.example` committed; secrets in {{WHERE}}; CI has {{WHICH_SECRETS}}
 - **Failure modes:** {{EXTERNAL_DEP}} — {{RETRY_TIMEOUT_IDEMPOTENCY}}
 - **Between sessions:** Dependabot security updates {{ON_OR_WHY_NOT}} (user switches it on in repo settings); Renovate deferred

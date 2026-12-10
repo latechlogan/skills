@@ -40,14 +40,14 @@ Logan abandoned factory, factory-v2 and their skills on 2026-12-09. Find everyth
 - A dry read of project-kickoff from the interview to the hand-off, on the purser-cut brief ticket 023 used, never asks about or plans for a pipeline, and its hand-off rows still match what the scaffold writes.
 
 ## Boundary
-- **Shape changes are Logan's call** (CLAUDE.md, human-owned). Item 1 is a shape question. The plan stops for his decisions before any edit.
+- **Shape changes are Logan's call** (CLAUDE.md, human-owned). Item 1 is a shape question. The plan stops for Logan's decisions before any edit.
 - **Non-code repo:** whatever stays of `approved:` has to mean the same in a Webflow ops repo as in a code repo.
 - **Wrap-residue contract:** untouched; no item is the goal or the decisions tail.
 - **Scaffolded repos:** if `approved:` leaves the shape or changes meaning, the outcome lists which repos' `tickets/README.md` say otherwise. Updating them is a separate, ask-first step.
 
 ## Plan
 1. Read each item in context in both folders, plus the decision lines and tickets that added them, and look for restated copies the search missed.
-2. Bring Logan one list: each item, what it does today without the factory, and a recommendation (keep, reword or cut) with the alternative. **Stop here for his calls.** This is the one stop the plan names.
+2. Bring Logan one list: each item, what it does today without the factory, and a recommendation (keep, reword or cut) with the alternative. **Stop here for Logan's calls.** This is the one stop the plan names.
 3. Make the changes, one item at a time: scaffold first, then kickoff, then the hand-off row they share.
 4. Test: the search from Done looks like, and the dry read of project-kickoff on purser's brief, checking the hand-off rows.
 5. `/vet`, `DECISIONS.md` lines, ticket to done, commit, push.

@@ -1,17 +1,18 @@
 # Roadmap
 
-Last updated: 2026-11-30 <!-- /wrap refreshes this; if this date is more than ~2 weeks old, treat the goal as suspect and ask before optimizing for it -->
+Last updated: 2026-12-10 <!-- /wrap refreshes this; if this date is more than ~2 weeks old, treat the goal as suspect and ask before optimizing for it -->
 
 ## Current goal
 One repo holds all of Logan's skills, and adding a skill is a new folder plus a symlink, nothing more. Consolidation landed 2026-11-04. workspace-scaffold and project-kickoff came in with full history, and the symlinks point here. The next skill is the first one to start in this repo, and it's the test of whether "new folder plus symlink" is really all it takes. workspace-scaffold's shape stays stable: the core files, their sections and the line grammar change for defects only, when Logan decides by looking at repos. The shape changed once on 2026-11-26 by that route (ticket 019: the `approved:` ticket field), after purser and factory-v2 showed the need. factory-v2 was abandoned on 2026-12-09; the field stays for what it records, that a plan was approved (ticket 027). The wording its templates install is a separate thing and changed on 2026-11-30 (ticket 022): a session now stops only for what git can't undo or what reaches outside the machine. A stale date on this file means "check that's still true," not "find work."
 
 ## This cycle's focus
-0. **The first kickoff after ticket 023** is the real test of that ticket and of 018 and 019 before it. 023 rebuilt project-kickoff as an interview and then one reviewed plan. The plan stage was dry-run once on a brief cut from purser's; the interview has never been run. Watch what the five plan reviewers cost and which of them only repeat the others. Expect a follow-up ticket.
+0. **The first kickoff after ticket 023** is the real test of that ticket and of 018 and 019 before it. 023 rebuilt project-kickoff as an interview and then one reviewed plan. The plan stage was dry-run once on a brief cut from purser's; the interview has never been run. Watch what the five plan reviewers cost and which of them only repeat the others. Since 027 it also tests that nothing plans for an agent pipeline and that the spec-reviewer only advises. Expect a follow-up ticket.
 1. **Ticket 022's update tickets.** rm-weekly's is done (2026-11-30). The other twelve are open and uncommitted in their repos, one each. Run purser's and one Webflow child's next (code, and a repo where editing is publishing). If Logan finds a wording problem in an outcome, fix it in the tickets that haven't run; each holds its full wording, and the script that wrote them was temporary. 022 closes after a week of work shows whether sessions stop less.
-2. **What 024's cold read left.** 024 fixed the contradictions 023's dry run found. Its cold read found more in older text, listed in its outcome. Take them up with whatever the first kickoff turns up, not before.
-3. **The next skill.** Logan has one in mind. Start it as `<name>/` with a ticket, symlink it, and log anything the repo's shape made awkward.
-4. **workspace-scaffold ticket 005** closes on the next greenfield ops-repo scaffold.
-5. **workspace-scaffold ticket 008** stays deferred until a third non-standalone workspace exists.
+2. **Purser's own update.** Purser still carries the factory's leftovers (`FOLLOWUPS.md`, a spec-reviewer that approves and escalates, a `/ticket` with those rules) and predates 025's `/wrap` sentence. It gets its own ticket there, since its `/ticket` was the v3 pilot's and differs from the rest. The other repos got 025 and 026 as trinity-websites #58, ats-sync #2 and knock #2; ff-weekly is skipped (season ending).
+3. **What 024's cold read left.** 024 fixed the contradictions 023's dry run found. Its cold read found more in older text, listed in its outcome. Take them up with whatever the first kickoff turns up, not before.
+4. **The next skill.** Logan has one in mind. Start it as `<name>/` with a ticket, symlink it, and log anything the repo's shape made awkward.
+5. **workspace-scaffold ticket 005** closes on the next greenfield ops-repo scaffold.
+6. **workspace-scaffold ticket 008** stays deferred until a third non-standalone workspace exists.
 
 Done items from before the consolidation (the hook and opening line rollout, the cross-workspace toolkit in `~/notes`, ticket 015) are in DECISIONS.md and git history.
 

@@ -5,7 +5,9 @@ description: Park work for later with its context intact — a future session, o
 
 # /ticket
 
-Write the ticket to `tickets/NNN-short-slug.md` (next number in sequence). The reader is a session that wasn't here — write everything it will need, now, while the context is deep. If the request is too vague to fill the fields honestly, ask the narrowing questions first; don't guess.
+Write the ticket to `tickets/NNN-short-slug.md` (next number in sequence). A ticket has two readers, so it has two halves. The first half is for the user, who reads it to approve the change: what it does, what they will see, what was decided. The second half is for the session that builds it, which wasn't here: write everything it will need now, while the context is deep.
+
+**Interview first only when the request is big or unclear:** several parts, a choice the user hasn't made, or a finish line you can't write yet. Ask in rounds of 3–4 numbered questions, each with the answer you'd expect. After each round, say what's still open and that it's fine to pause there. Stop as soon as the first half can be written honestly. A small, clear request goes straight to the draft; don't guess to avoid asking.
 
 Use this exact structure:
 
@@ -19,17 +21,32 @@ approved:
 
 # NNN — [short title]
 
+<!-- The first half is for the user to read and approve. The second half is for the builder, and can't add or change a result or decision. -->
+
 ## Job
-[What to do, one or two sentences. Specific, not "improve X."]
+[What changes and why, in a few sentences, in plain words. Explain each project name the first time it appears, not just technical terms.]
+
+## Done looks like
+1. [Numbered results the user can see or check, each with a real example: the actual text shown, the actual numbers, the actual page.]
+
+## Not included
+[What a reader might expect here that this ticket leaves out, and where it goes instead.]
+
+## Decisions
+[Choices already made, by whom and when, then the new ones this ticket makes: each with why, and whether it's easy to change later. End with how this is undone if it goes wrong once it's done.]
+
+## How you'll try it
+[How the user checks the result themselves: what to open, what to do, roughly how long. Then what that check could miss.]
+
+---
+
+# For the builder
 
 ## Context
-[What the writer knows that the reader won't: what was observed, where, why it matters now, and what was already tried or ruled out. Name files in full.]
+[What the writer knows that the builder won't: what was observed, where, why it matters now, and what was already tried or ruled out. Name files in full.]
 
 ## Scope
 [Which parts of the product/files this touches. What it deliberately does NOT touch.]
-
-## Done looks like
-[Observable finish line — what a reviewer can see or click to confirm it's done.]
 
 ## Boundary
 [Constraints: consistency requirements, things that need ask-first approval per CLAUDE.md's permissions, anything intentionally deferred.]
@@ -40,6 +57,8 @@ approved:
 
 Rules:
 
+- **Write the first half for someone who wasn't in the conversation.** Explain each project name, and when one is close to something the user has discussed elsewhere, say how the two differ. A ticket that changes a screen links a wireframe or mockup: a text description doesn't show a screen. When a minor choice changes what the user sees, put it in Decisions and say what it adds to the build. Length isn't the test; a long first half that reads easily is fine.
+- **The second half can't add or change a result or decision.** If the plan needs one, put it in the first half, where the user will see it.
 - Set `kind` deliberately. `defect` = something a user hits today that fails, misleads, or embarrasses; it jumps the queue per ROADMAP.md's triage rule. `improvement` = real work with no active harm behind it. Ticket number is creation order, not priority. If the project only ever has one kind, delete the field and the triage rule together.
 - One ticket = one task, one finish line, one reviewable change. If the request contains two jobs, write two tickets and ask which comes first.
 - If "done looks like" can't be written as something observable, the ticket isn't ready — keep narrowing.

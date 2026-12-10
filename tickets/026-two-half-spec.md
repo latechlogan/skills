@@ -1,7 +1,8 @@
 ---
-status: open
+status: done
 created: 2026-12-09
 source: request
+approved: 2026-12-10
 ---
 
 # 026 — workspace-scaffold: /ticket writes two-half tickets and interviews briefly when a ticket is big
@@ -44,10 +45,25 @@ Change the `/ticket` that workspace-scaffold installs so a ticket has two halves
 - If 027 runs first and changes `approved:`, the spec-reviewer step or FOLLOWUPS.md in the same file, re-read the file before editing.
 
 ## Plan
-(proposed)
-
 1. Re-read purser `tickets/023-queue-card-stack.md` as the model.
 2. Rewrite the structure block in `workspace-scaffold/assets/skills/ticket.md`: the frontmatter as today; the first half (Job; Done looks like as a numbered list with real examples; Not included; Decisions, ending with how it's undone; How you'll try it); the divider comment; then `# For the builder` with Context, Scope, Boundary and Plan.
 3. Add the rules: who each half is for and the lessons as one short list; the interview rule (big or unclear only, rounds of 3–4, say what's left, allow a pause). Edit existing rules only where they name a section that moved.
 4. Test: copy the template into a throwaway folder in the session scratchpad, as Step 4 installs it. Run two fresh agents on it, one with a small clear request and one with a big vague one, and check the Done looks like items. Delete the folder.
 5. `/vet`, a dated line in `DECISIONS.md`, ticket to done, commit, push.
+
+## Outcome (2026-12-10)
+
+`workspace-scaffold/assets/skills/ticket.md` now writes two-half tickets:
+- First half: Job, Done looks like (numbered, with real examples), Not included, Decisions (ending with how it's undone), How you'll try it.
+- The divider comment, then `# For the builder`: Context, Scope, Boundary, Plan.
+
+Two new rules carry the pilot's lessons, and the opening adds the interview rule: big or unclear requests only, rounds of 3–4 questions, say what's open, allow a pause. Unchanged: the frontmatter fields, `approved:`, the review step (as 027 left it), and the GitHub Issues note.
+
+**Tested** by installing the template into a throwaway static-site repo, then running two fresh agents on it:
+- **Small request** ("bold the meeting time"): it went straight to a draft with both halves in order, the divider, a before and after example, an undo line ending Decisions, and project names explained.
+- **Big request** (RSVPs, book suggestions, "updates itself"): it wrote no ticket and asked one round of four numbered questions, each with its expected answer. It offered a pause and proposed splitting the request into three tickets.
+
+Neither agent mentioned a second planner. /vet: clear.
+
+**Kept:** `# For the builder` is a second H1, matching purser. The shape's "H1 of `# NNN — title`" still holds as the first H1, and nothing on this machine parses ticket headings.
+
